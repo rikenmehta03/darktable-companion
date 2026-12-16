@@ -1,0 +1,6 @@
+{
+  "apps": {
+    "darkroom-companion": { "id": "REPLACE_WITH_COMPANION_APP_ID", "required": true },
+    "google-drive": { "id": "REPLACE_WITH_DRIVE_CONNECTOR_ID" }
+  }
+}

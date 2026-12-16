@@ -1,0 +1,304 @@
+[
+  {
+    "name": "ai_segment",
+    "description": "Select a subject on the current edit with darktable’s local SAM 2.1 Small. First inspect the current preview and choose a point inside the subject. Saves an editable AI object and returns its mask_id and pink selection overlay. Inspect the overlay before applying an edit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "description": "Normalized clicks on the current preview. Top left is (0,0), bottom right is (1,1). Use exclude=true for background points.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "exclude": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "description": "Short descriptive name in darktable’s mask manager (up to 96 UTF-8 bytes)."
+        }
+      },
+      "required": [
+        "imgid",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ai_refine_mask",
+    "description": "Add include or exclude clicks to an existing AI object on the current photo. Updates all adjustments using the object. Returns a pink overlay for inspection. Up to 64 clicks in total.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "mask_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The AI object ID on this photo, returned by list_masks or ai_segment."
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "description": "Normalized clicks on the current preview. Top left is (0,0), bottom right is (1,1). Use exclude=true for background points.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "exclude": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "imgid",
+        "mask_id",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "list_masks",
+    "description": "List this image’s AI objects, their IDs, stored pixels and linked module instances. Use the returned multi_priority when revising a local edit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        }
+      },
+      "required": [
+        "imgid"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "preview_mask",
+    "description": "Inspect an existing AI object as a pink overlay on the current photo without changing it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "mask_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The AI object ID on this photo, returned by list_masks or ai_segment."
+        }
+      },
+      "required": [
+        "imgid",
+        "mask_id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "rename_mask",
+    "description": "Rename a stored AI object in darktable’s mask manager without changing its links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "mask_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The AI object ID on this photo, returned by list_masks or ai_segment."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "description": "Short descriptive name in darktable’s mask manager (up to 96 UTF-8 bytes)."
+        }
+      },
+      "required": [
+        "imgid",
+        "mask_id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "delete_mask",
+    "description": "Delete an unused AI object from the photo. Linked masks are protected. Only delete when explicitly requested.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "mask_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The AI object ID on this photo, returned by list_masks or ai_segment."
+        }
+      },
+      "required": [
+        "imgid",
+        "mask_id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "apply_mask",
+    "description": "Apply a native darktable adjustment to an AI selection and return a clean photo preview. By default creates a separate module instance, preserving the global edit. For a revision pass the existing multi_priority from list_masks. Inspect the result and show the final preview once per round.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imgid": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The current Companion catalog image ID."
+        },
+        "mask_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The AI object ID on this photo, returned by list_masks or ai_segment."
+        },
+        "operation": {
+          "type": "string",
+          "description": "Blendable multi-instance operation from list_modules, e.g. exposure."
+        },
+        "params": {
+          "type": "object",
+          "description": "Named settings from module_schema, e.g. exposure in EV. Use an empty object to keep settings on an existing adjustment."
+        },
+        "multi_priority": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Only for updating an existing instance linked to this mask. Omit to add a new instance."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Percentage of the adjustment to apply. New adjustments default to 100."
+        },
+        "invert": {
+          "type": "boolean",
+          "description": "Apply outside the mask instead of inside. Defaults to false for a new instance."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Set false to disable this adjustment. Defaults to true."
+        }
+      },
+      "required": [
+        "imgid",
+        "mask_id",
+        "operation",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  }
+]

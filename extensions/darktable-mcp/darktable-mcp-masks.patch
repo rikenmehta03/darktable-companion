@@ -1,0 +1,43 @@
+--- a/src/mcp/dt_bridge.c
++++ b/src/mcp/dt_bridge.c
+@@ -2685,3 +2685,5 @@
+   g_free(ext);
+   return all_ok;
+ }
++
++#include "ai_masks.c"
+--- a/src/mcp/mcp_tools.c
++++ b/src/mcp/mcp_tools.c
+@@ -506,7 +506,10 @@
+ 
+ // tool behaviour lives in C; the presentation (name/description/inputSchema)
+ // is loaded from mcp_tools.json in the data folder and matched here by name
++#include "mask_handlers.h"
++
+ static const mcp_handler_t _handlers[] = {
++  COMPANION_MASK_HANDLERS
+   { "list_modules",     _tool_list_modules },
+   { "module_schema",    _tool_module_schema },
+   { "decode_params",    _tool_decode_params },
+--- a/src/ai/backend_onnx.c
++++ b/src/ai/backend_onnx.c
+@@ -2403,8 +2403,8 @@
+     return NULL;
+   }
+ 
+-  // let ORT auto-select thread count (pass 0)
+-  status = g_ort.api->SetIntraOpNumThreads(session_opts, 0);
++  // Use the assigned CPU budget, including on provider fallback.
++  status = g_ort.api->SetIntraOpNumThreads(session_opts, 2);
+   if(status)
+   {
+     g_ort.api->ReleaseStatus(status);
+@@ -2496,7 +2496,7 @@
+ 
+       status = g_ort.api->CreateSessionOptions(&session_opts);
+       if(status) break;
+-      OrtStatus *s = g_ort.api->SetIntraOpNumThreads(session_opts, 0);
++      OrtStatus *s = g_ort.api->SetIntraOpNumThreads(session_opts, 2);
+       if(s) g_ort.api->ReleaseStatus(s);
+       s = g_ort.api->SetSessionGraphOptimizationLevel(session_opts, fallbacks[fb].opt);
+       if(s) g_ort.api->ReleaseStatus(s);

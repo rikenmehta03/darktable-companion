@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "darkroom-workflow",
+  "version": "1.2.0",
+  "description": "Open a Canon RAW from Google Drive and continue editing it in Darkroom Companion.",
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Darkroom Workflow",
+        "shortDescription": "Open and edit Google Drive photos in Darkroom Companion.",
+        "defaultPrompt": ["Open a CR3 from Google Drive in Darkroom Companion and show its starting preview."]
+      }
+    }
+  }
+}

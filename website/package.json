@@ -1,0 +1,21 @@
+{
+  "name": "darkroom-companion",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mantine/core": "8.3.18",
+    "@mantine/hooks": "8.3.18",
+    "@tanstack/react-query": "5.108.7",
+    "lucide-react": "1.90.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "build:fixture": "bash scripts/build.sh --fixture",
+    "validate": "node scripts/validate-artifact.mjs"
+  }
+}
